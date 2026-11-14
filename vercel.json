@@ -1,0 +1,122 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/admin/conteudo",
+      "destination": "/api/owner-content-panel"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/owner-panel"
+    },
+    {
+      "source": "/members",
+      "destination": "/api/members"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/checkout",
+      "destination": "https://checkout.iasemtravas.com/ia-pv1/",
+      "permanent": false
+    },
+    {
+      "source": "/comprar",
+      "destination": "https://checkout.iasemtravas.com/ia-pv1/",
+      "permanent": false
+    },
+    {
+      "source": "/entrar",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/privacidade-lgpd",
+      "destination": "/privacidade",
+      "permanent": true
+    },
+    {
+      "source": "/lgpd",
+      "destination": "/privacidade",
+      "permanent": true
+    },
+    {
+      "source": "/kraken",
+      "destination": "/vendas",
+      "permanent": false
+    },
+    {
+      "source": "/lp",
+      "destination": "/vendas",
+      "permanent": false
+    },
+    {
+      "source": "/oferta",
+      "destination": "/vendas",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/(members|admin|admin/conteudo)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(videos|downloads)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=21600"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/recovery",
+      "schedule": "0 13 * * *"
+    }
+  ]
+}

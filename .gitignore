@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+.vercel/
+*.rar
+*.tar
+*.tar.gz
+*.exe
+docs/
+# videos: grandes demais para o GitHub (ficam so na Vercel/Drive)
+dist/assets/videos/

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Área do aluno · Kraken AI</title>
+<meta name="description" content="Entre na área de membros da Kraken AI com o e-mail da compra e sua senha. Primeiro acesso? Crie sua conta usando o mesmo e-mail.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#050405">
+<link rel="canonical" href="https://kraken-membros.vercel.app/">
+<!-- Compartilhamento (WhatsApp, Facebook, Instagram, X) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kraken AI">
+<meta property="og:title" content="Área do aluno · Kraken AI">
+<meta property="og:description" content="Entre na área de membros da Kraken AI com o e-mail da compra e sua senha.">
+<meta property="og:url" content="https://kraken-membros.vercel.app/">
+<meta property="og:image" content="https://kraken-membros.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Área do aluno · Kraken AI">
+<meta name="twitter:description" content="Entre na área de membros da Kraken AI com o e-mail da compra e sua senha.">
+<meta name="twitter:image" content="https://kraken-membros.vercel.app/assets/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/site.css">
+</head>
+<body class="page-entry">
+<div class="atmosphere" aria-hidden="true"><div class="smoke-fallback"></div><canvas id="smoke"></canvas><div class="grain"></div><div class="vignette"></div></div>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-logo" href="/vendas" aria-label="Kraken AI — página inicial"><img src="/assets/icon-64.png" alt="" width="30" height="30"><span>KRAKEN</span><b>AI</b></a>
+<nav class="site-nav" aria-label="Menu principal">
+<a href="/vendas">Conheça</a><a href="/termos" class="nav-hide-sm">Termos</a><a href="/privacidade" class="nav-hide-sm">Privacidade</a>
+<a class="nav-cta" href="/checkout">Comprar acesso</a>
+</nav>
+</div>
+</header>
+<main class="entry" id="conteudo">
+<div class="entry-brand"><span class="logo-crop entry-logo"><img src="/assets/kraken.png" alt="Símbolo vermelho do Kraken" width="150" height="225"></span><p class="auth-overline">ÁREA DO ALUNO</p><h1 class="silver">Kraken AI</h1></div>
+
+<section id="auth" class="auth-panel" aria-live="polite">
+<div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+<button type="button" class="auth-tab" role="tab" id="tab-login" aria-controls="login-form" aria-selected="true">ENTRAR</button>
+<button type="button" class="auth-tab" role="tab" id="tab-register" aria-controls="register-form" aria-selected="false">CRIAR CONTA</button>
+</div>
+
+<form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+<p class="auth-desc">Entre com o e-mail da compra e sua senha.</p>
+<label class="auth-label" for="login-email">E-MAIL</label>
+<input id="login-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" spellcheck="false">
+<label class="auth-label" for="login-password">SENHA</label>
+<input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Sua senha">
+<button type="submit" class="auth-submit">ENTRAR <span aria-hidden="true">→</span></button>
+<p id="login-msg" class="auth-msg" role="status"></p>
+<p class="auth-help"><button type="button" class="k-link-button" id="open-reset">Esqueci minha senha</button></p>
+</form>
+
+<form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+<p class="auth-desc">Primeiro acesso: coloque seu nome, o mesmo e-mail da compra e crie uma senha.</p>
+<label class="auth-label" for="register-name">SEU NOME</label>
+<input id="register-name" name="name" type="text" required autocomplete="name" maxlength="32" placeholder="Como quer ser chamado">
+<label class="auth-label" for="register-email">E-MAIL DA COMPRA</label>
+<input id="register-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" spellcheck="false">
+<label class="auth-label" for="register-password">SENHA</label>
+<input id="register-password" name="password" type="password" required autocomplete="new-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres">
+<label class="auth-label" for="register-confirm">CONFIRMAR SENHA</label>
+<input id="register-confirm" name="confirm" type="password" required autocomplete="new-password" minlength="8" maxlength="72" placeholder="Repita a senha">
+<button type="submit" class="auth-submit">CRIAR CONTA <span aria-hidden="true">→</span></button>
+<p id="register-msg" class="auth-msg" role="status"></p>
+</form>
+
+<form id="reset-request-form" class="auth-form" novalidate hidden>
+<p class="auth-desc">Informe o e-mail da conta: enviamos um link para criar uma nova senha.</p>
+<label class="auth-label" for="reset-email">E-MAIL</label>
+<input id="reset-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" spellcheck="false">
+<button type="submit" class="auth-submit">ENVIAR LINK <span aria-hidden="true">→</span></button>
+<p id="reset-request-msg" class="auth-msg" role="status"></p>
+<p class="auth-help"><button type="button" class="k-link-button" id="back-to-login">Voltar para entrar</button></p>
+</form>
+
+<form id="reset-confirm-form" class="auth-form" novalidate hidden>
+<p class="auth-desc">Escolha uma nova senha para a sua conta.</p>
+<label class="auth-label" for="reset-password">NOVA SENHA</label>
+<input id="reset-password" name="password" type="password" required autocomplete="new-password" minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres">
+<label class="auth-label" for="reset-confirm">CONFIRMAR SENHA</label>
+<input id="reset-confirm" name="confirm" type="password" required autocomplete="new-password" minlength="8" maxlength="72" placeholder="Repita a nova senha">
+<button type="submit" class="auth-submit">SALVAR NOVA SENHA <span aria-hidden="true">→</span></button>
+<p id="reset-confirm-msg" class="auth-msg" role="status"></p>
+</form>
+</section>
+
+<p class="entry-buy">Ainda não é aluno? <a href="/checkout">Garanta seu acesso vitalício ↗</a></p>
+</main>
+<footer class="site-footer">
+<div class="site-footer-inner">
+<div class="footer-top">
+<a class="site-logo" href="/vendas" aria-label="Kraken AI"><img src="/assets/icon-64.png" alt="" width="30" height="30" loading="lazy"><span>KRAKEN</span><b>AI</b></a>
+<nav class="footer-links" aria-label="Links do rodapé">
+<a href="/vendas">Conheça a Kraken</a>
+<a href="/checkout">Comprar</a>
+<a href="/">Área do aluno</a>
+<a href="/termos">Termos de Uso</a>
+<a href="/privacidade">Privacidade (LGPD)</a>
+<a href="/cookies">Cookies</a>
+<button type="button" data-cookie-settings>Preferências de cookies</button>
+</nav>
+</div>
+<p class="footer-disclaimer">A Kraken AI oferece ferramentas e conteúdo educacional. Tudo o que for criado, publicado ou feito com as ferramentas é de responsabilidade exclusiva de quem usa. A Kraken AI não se responsabiliza por usos indevidos, ilegais ou que violem direitos de terceiros, nem garante resultados financeiros. Leia os <a href="/termos#responsabilidade">Termos de Uso</a>.</p>
+<p class="footer-copy">© 2026 Kraken AI<span data-legal-optional="empresa"> · <span data-legal-value></span></span><span data-legal-optional="documento"> · <span data-legal-value></span></span></p>
+</div>
+</footer>
+<script src="/smoke.js"></script>
+<script src="/entry.js"></script>
+<script src="/legal-info.js" defer></script>
+<script src="/consent.js" defer></script>
+<script src="/tracking-config.js" defer></script>
+<script src="/tracking.js" defer></script>
+</body>
+</html>

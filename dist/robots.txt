@@ -1,0 +1,12 @@
+# Kraken AI — orientações para buscadores
+User-agent: *
+Allow: /
+Disallow: /members
+Disallow: /admin
+Disallow: /api/
+Disallow: /auth/
+Disallow: /assets/videos/
+Disallow: /assets/downloads/
+
+# Troque o endereço abaixo quando usar um domínio próprio
+Sitemap: https://kraken-membros.vercel.app/sitemap.xml
