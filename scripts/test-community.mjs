@@ -12,8 +12,8 @@ Object.assign(process.env, { SESSION_SECRET: 'community-test-secret-32-character
 const { demoDb } = await import('../lib/demo-db.js');
 const { issueSession, cookieHeader } = await import('../lib/session.js');
 const { ownerCookie } = await import('../lib/owner.js');
-const { default: chat } = await import('../api/chat.js');
-const { default: mentoria } = await import('../api/admin/mentoria.js');
+const { default: chat } = await import('../handlers/chat.js');
+const { default: mentoria } = await import('../handlers/admin/mentoria.js');
 const { cleanName, defaultName } = await import('../lib/community.js');
 
 let checks = 0;

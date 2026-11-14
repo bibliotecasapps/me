@@ -28,8 +28,8 @@ process.env.ADMIN_TOKEN = 'admin-test-only-token';
 process.env.RESEND_API_KEY = 'test-key-not-real';
 process.env.MAIL_FROM = 'Kraken Test <test@example.com>';
 process.env.PUBLIC_SITE_URL = 'https://test.example';
-const { default: grant } = await import('../api/admin/grant.js');
-const { default: resend } = await import('../api/admin/send-access.js');
+const { default: grant } = await import('../handlers/admin/grant.js');
+const { default: resend } = await import('../handlers/admin/send-access.js');
 async function run(handler, body = {}, authorized = true) {
   const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(value) { this.data = JSON.parse(value); } };
   await handler({ method: 'POST', headers: { ...(authorized ? { 'x-admin-token': process.env.ADMIN_TOKEN } : {}), 'x-forwarded-for': '192.0.2.1' }, body }, res);

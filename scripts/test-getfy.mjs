@@ -9,7 +9,7 @@ Object.assign(process.env, { SESSION_SECRET: 'getfy-test-secret-32-characters-lo
 const sent = [];
 globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: 'mail_' + sent.length }), { status: 200 }); };
 const { demoDb } = await import('../lib/demo-db.js');
-const { default: hook } = await import('../api/webhooks/payments.js');
+const { default: hook } = await import('../handlers/webhooks/payments.js');
 const { mentoriaAccess } = await import('../lib/community.js');
 let checks = 0; const check = (c, m) => { assert.ok(c, m); checks++; };
 async function call(payload, { token = 'token-getfy-123', headers = {} } = {}) {

@@ -1,6 +1,7 @@
 // Servidor local da Kraken AI — usado pelo iniciar.bat (opção 1).
 // Imita a Vercel: arquivos de dist/ com URLs limpas, rotas do vercel.json,
-// funções de api/ e o middleware que protege vídeos e downloads.
+// funções da API e o middleware que protege vídeos e downloads.
+import { dispatch } from '../handlers/router.js';
 // Sem login na Vercel. Lê as chaves do arquivo .env.local (copie de .env.example).
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -131,11 +132,8 @@ async function fileFor(pathname) {
 }
 
 async function runApi(apiPath, req, res) {
-  const file = path.join(ROOT, apiPath + '.js');
-  if (!file.startsWith(path.join(ROOT, 'api')) || !existsSync(file)) { res.statusCode = 404; return res.end('API não encontrada'); }
   try {
-    const mod = await import(pathToFileURL(file).href);
-    await mod.default(req, res);
+    await dispatch(req, res);
   } catch (err) {
     console.error('[dev] erro em', apiPath, '-', err?.message);
     if (!res.headersSent) { res.statusCode = 500; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); }

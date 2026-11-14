@@ -49,7 +49,7 @@ process.env.SESSION_SECRET = 'test-only-session-secret-long-enough';
 process.env.RESEND_API_KEY = 'test-only-api-key';
 process.env.MAIL_FROM = 'Test <test@example.com>';
 process.env.PUBLIC_SITE_URL = 'https://test.example';
-const { default: webhook } = await import('../api/webhooks/bravopay.js');
+const { default: webhook } = await import('../handlers/webhooks/bravopay.js');
 const paid = id => ({ id, type: 'transaction.paid', data: { id: 'tx-' + id, product_id: 'product-test', status: 'PAID', customer: { email: 'buyer@example.com' } } });
 async function run(evt, signed = true) {
   const raw = JSON.stringify(evt), t = Math.floor(Date.now() / 1000);

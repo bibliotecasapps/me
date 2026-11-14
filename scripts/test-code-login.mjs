@@ -32,7 +32,7 @@ registerHooks({ load(url, context, next) {
   return next(url, context);
 } });
 process.env.SESSION_SECRET = 'code-login-test-secret-32-characters';
-const { default: code } = await import('../api/auth/code.js');
+const { default: code } = await import('../handlers/auth/code.js');
 const { default: middleware } = await import('../middleware.js');
 const { mediaCookie } = await import('../lib/media.js');
 const { sign } = await import('../lib/session.js');

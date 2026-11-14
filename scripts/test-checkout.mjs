@@ -18,7 +18,7 @@ globalThis.fetch = async (url, opts) => {
     ? { id: 'tx-test', status: 'PENDING', pix: { copy_paste: 'DEMO-NOT-VALID-PIX', expires_at: '2026-10-28T23:30:00Z' } }
     : { id: 'tx-test', status: 'PAID', amount_cents: providerAmount }), { status: providerFailure ? 503 : 200 });
 };
-const { default: checkout } = await import('../api/checkout.js');
+const { default: checkout } = await import('../handlers/checkout.js');
 const { orderFromIds } = await import('../lib/checkout.js');
 const { sign } = await import('../lib/session.js');
 const buyer = { action: 'create', name: 'Test Buyer', email: ' TEST@EXAMPLE.COM ', items: [], request_id: '11111111-1111-4111-8111-111111111111', accept_terms: true, terms_version: '2026-10-30' };

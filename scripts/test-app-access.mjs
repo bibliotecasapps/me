@@ -23,8 +23,8 @@ process.env.KRAKEN_APP_ENABLED = 'true';
 process.env.KRAKEN_APP_PASSWORD = 'demo-app-password-for-testing';
 process.env.KRAKEN_APP_DOWNLOAD_URL = 'https://downloads.example.test/kraken-app.zip';
 process.env.KRAKEN_APP_INSTALL_COMMAND = 'kraken --help';
-const { default: endpoint } = await import('../api/app-access.js');
-const { default: logout } = await import('../api/logout.js');
+const { default: endpoint } = await import('../handlers/app-access.js');
+const { default: logout } = await import('../handlers/logout.js');
 const { issueSession, sign } = await import('../lib/session.js');
 // Sessão do antigo acesso por código compartilhado (removido). Deve ser sempre recusada.
 const issueTempSession = () => { const now = Math.floor(Date.now() / 1000); return sign({ kind: 'temp', iat: now, exp: now + 3600 }); };

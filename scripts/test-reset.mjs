@@ -30,8 +30,8 @@ globalThis.__db = { from: table, auth: { admin: {
   async createUser(u) { created = u; return { data: { user: { id: 'novo' } }, error: null }; } } } };
 globalThis.__paid = new Set(['aluno2400@x.test', 'antigo@x.test']);
 
-const { default: request } = await import('../api/auth/password-reset-request.js');
-const { default: confirm } = await import('../api/auth/password-reset-confirm.js');
+const { default: request } = await import('../handlers/auth/password-reset-request.js');
+const { default: confirm } = await import('../handlers/auth/password-reset-confirm.js');
 function call(handler, body) {
   return new Promise(resolve => {
     const req = { method: 'POST', headers: { host: 'site.test', 'x-forwarded-proto': 'https', 'content-type': 'application/json' }, body,

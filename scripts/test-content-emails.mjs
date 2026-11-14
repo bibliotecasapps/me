@@ -18,10 +18,10 @@ const { demoDb } = await import('../lib/demo-db.js');
 const { validateContent, defaultContent, loadContent } = await import('../lib/content-store.js');
 const { runRecovery } = await import('../lib/recovery.js');
 const { unsubscribeUrl, readUnsubscribeToken } = await import('../lib/unsubscribe.js');
-const { default: contentApi } = await import('../api/admin/content.js');
-const { default: notify } = await import('../api/admin/notify-lesson.js');
-const { default: cron } = await import('../api/cron/recovery.js');
-const { default: unsub } = await import('../api/email/unsubscribe.js');
+const { default: contentApi } = await import('../handlers/admin/content.js');
+const { default: notify } = await import('../handlers/admin/notify-lesson.js');
+const { default: cron } = await import('../handlers/cron/recovery.js');
+const { default: unsub } = await import('../handlers/email/unsubscribe.js');
 
 let checks = 0; const check = (ok, label) => { assert.ok(ok, label); checks++; };
 const call = async (handler, { method = 'GET', url = '/', body, headers = {} } = {}) => {
